@@ -1,0 +1,29 @@
+version: "3.9"
+
+services:
+  app:
+    image: php:8.2-apache
+    container_name: infokus_app
+    volumes:
+      - ./:/var/www/html
+    ports:
+      - "8080:80"
+    depends_on:
+      - db
+
+  db:
+    image: mysql:8
+    container_name: infokus_db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: infokus
+      MYSQL_USER: infokus
+      MYSQL_PASSWORD: infokus123
+    ports:
+      - "3306:3306"
+    volumes:
+      - dbdata:/var/lib/mysql
+
+volumes:
+  dbdata:
